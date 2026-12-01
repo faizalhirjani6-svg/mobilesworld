@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { signalIntroComplete } from "@/components/site";
 
+// Plays on every page load; skipped only when moving between pages in the app.
+let introShown = false;
+
 export function LogoSlamIntro() {
   const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -10,10 +13,8 @@ export function LogoSlamIntro() {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const skip = () => { setPlaying(false); signalIntroComplete(); };
     if (motion.matches) { skip(); return; }
-    try {
-      if (sessionStorage.getItem("mw-logo-slam-played") === "1") { skip(); return; }
-      sessionStorage.setItem("mw-logo-slam-played", "1");
-    } catch { /* The opening also works without browser storage. */ }
+    if (introShown) { skip(); return; }
+    introShown = true;
     setPlaying(true);
     // Safety net: if the slam animation's end event never fires (some embedded
     // preview browsers suppress animation events), end the intro on schedule.
