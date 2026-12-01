@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { Header, Footer, Reveal } from "@/components/site";
 import { ShopCartSheet } from "@/components/shop-cart-sheet";
@@ -32,10 +33,20 @@ function ProductCard({
   onAdd: () => void;
   onRemove: () => void;
 }) {
+  const [flash, setFlash] = useState(0);
+  const add = () => {
+    onAdd();
+    setFlash((n) => n + 1);
+  };
+
   return (
     <div className="flex w-full">
-      <article className="flex w-full flex-col rounded-2xl border border-white/10 bg-[#0d0f12]/90 p-2 text-card-foreground transition-colors duration-300 hover:border-primary/40">
-        <div className="aspect-square w-full overflow-hidden bg-[#ececec]">
+      <article
+        className={`flex w-full flex-col rounded-2xl border bg-black p-2 text-card-foreground transition-colors duration-300 ${
+          quantity > 0 ? "border-accent/50" : "border-white/10 hover:border-primary/40"
+        }`}
+      >
+        <div className="product-stage aspect-square w-full overflow-hidden">
           <img
             src={product.image}
             alt={product.name}
@@ -43,8 +54,9 @@ function ProductCard({
             height={640}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover"
+            className="product-shine h-full w-full object-cover"
           />
+          <span className="product-gloss" aria-hidden />
         </div>
         <div className="flex flex-1 flex-col px-2 pb-3 pt-4">
           <h2 className="line-clamp-2 font-display text-sm font-bold leading-tight sm:text-base">
@@ -54,17 +66,25 @@ function ProductCard({
           <p className="mt-auto pt-4 text-lg font-bold text-primary">{formatPrice(product.price)}</p>
           {quantity === 0 ? (
             <Button
-              className="mt-4 w-full rounded-none bg-primary text-primary-foreground hover:bg-primary/90"
-              onClick={onAdd}
+              key={flash}
+              className={`mt-4 w-full rounded-none bg-primary text-primary-foreground hover:bg-primary/90 ${
+                flash > 0 ? "add-flash" : ""
+              }`}
+              onClick={add}
             >
               Add to cart
             </Button>
           ) : (
-            <div className="mt-4 flex items-center justify-between bg-primary text-primary-foreground transition-colors duration-300">
+            <div
+              key={flash}
+              className={`mt-4 flex items-center justify-between bg-accent text-accent-foreground transition-colors duration-300 ${
+                flash > 0 ? "add-flash" : ""
+              }`}
+            >
               <Button
                 size="icon"
                 variant="ghost"
-                className="rounded-none text-primary-foreground hover:bg-black/15 hover:text-primary-foreground"
+                className="rounded-none text-accent-foreground hover:bg-black/20 hover:text-accent-foreground"
                 aria-label={`Remove one ${product.name} from cart`}
                 onClick={onRemove}
               >
@@ -76,9 +96,9 @@ function ProductCard({
               <Button
                 size="icon"
                 variant="ghost"
-                className="rounded-none text-primary-foreground hover:bg-black/15 hover:text-primary-foreground"
+                className="rounded-none text-accent-foreground hover:bg-black/20 hover:text-accent-foreground"
                 aria-label={`Add one more ${product.name} to cart`}
-                onClick={onAdd}
+                onClick={add}
               >
                 <Plus className="h-4 w-4" aria-hidden />
               </Button>

@@ -310,6 +310,45 @@
   .card-added, .cart-pop { animation: none; }
 }
 
+/* Shop: pure-black product stage with a studio spotlight, a lit product and a glass gloss */
+.product-stage {
+  position: relative;
+  background:
+    radial-gradient(58% 46% at 50% 36%, color-mix(in oklab, var(--foreground) 17%, transparent), transparent 72%),
+    radial-gradient(85% 34% at 50% 102%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%),
+    #000;
+}
+.product-shine {
+  filter: brightness(1.09) contrast(1.06) saturate(1.05) drop-shadow(0 14px 20px rgb(0 0 0 / .8));
+  transition: filter 300ms ease, transform 300ms ease;
+}
+.product-stage:hover .product-shine {
+  filter: brightness(1.18) contrast(1.09) saturate(1.1) drop-shadow(0 18px 28px rgb(0 0 0 / .85));
+  transform: scale(1.05);
+}
+.product-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, color-mix(in oklab, var(--foreground) 20%, transparent) 50%, transparent 62%);
+  transform: translateX(-130%);
+  transition: transform 700ms ease;
+}
+.product-stage:hover .product-gloss { transform: translateX(130%); }
+
+/* Shop: the button flashes blue the moment something goes in the cart */
+@keyframes add-flash {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 85%, transparent); }
+  60% { box-shadow: 0 0 0 10px color-mix(in oklab, var(--accent) 28%, transparent); }
+  100% { box-shadow: 0 0 0 16px transparent; }
+}
+.add-flash { animation: add-flash 0.7s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .product-shine { transition: none; }
+  .product-gloss { display: none; }
+  .add-flash { animation: none; }
+}
+
 /* Header tucks itself away going down, and pops straight back coming up */
 .site-header { transition: transform 0.45s cubic-bezier(.2, .7, .2, 1); }
 .site-header.is-hidden { transform: translateY(-100%); }
