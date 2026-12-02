@@ -1,6 +1,7 @@
 # Security and Netlify readiness
 
 ## Current requests
+- [x] Match shop lighting to the homepage with dark blue/lime accents while preserving the original products and blue in-cart controls.
 - [ ] Add lightweight smartphone and audio 3D, an exploded repair view, interactive shop presentation, and a before/after slider.
 - [ ] Add genuine animated testimonials — waiting for verified customer reviews.
 - [ ] Polish the dark contact/footer and verify mobile and desktop interactions.

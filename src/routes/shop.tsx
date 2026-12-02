@@ -42,8 +42,8 @@ function ProductCard({
   return (
     <div className="flex w-full">
       <article
-        className={`flex w-full flex-col rounded-2xl border bg-black p-2 text-card-foreground transition-colors duration-300 ${
-          quantity > 0 ? "border-accent/50" : "border-white/10 hover:border-primary/40"
+        className={`flex w-full flex-col rounded-2xl border bg-product-background p-2 text-card-foreground transition-colors duration-300 ${
+          quantity > 0 ? "border-accent/50" : "border-foreground/10 hover:border-primary/40"
         }`}
       >
         <div className="product-stage aspect-square w-full overflow-hidden">
@@ -56,7 +56,6 @@ function ProductCard({
             decoding="async"
             className="product-shine h-full w-full object-cover"
           />
-          <span className="product-gloss" aria-hidden />
         </div>
         <div className="flex flex-1 flex-col px-2 pb-3 pt-4">
           <h2 className="line-clamp-2 font-display text-sm font-bold leading-tight sm:text-base">
@@ -84,7 +83,7 @@ function ProductCard({
               <Button
                 size="icon"
                 variant="ghost"
-                className="rounded-none text-accent-foreground hover:bg-black/20 hover:text-accent-foreground"
+                className="rounded-none text-accent-foreground hover:bg-primary-foreground/20 hover:text-accent-foreground"
                 aria-label={`Remove one ${product.name} from cart`}
                 onClick={onRemove}
               >
@@ -96,7 +95,7 @@ function ProductCard({
               <Button
                 size="icon"
                 variant="ghost"
-                className="rounded-none text-accent-foreground hover:bg-black/20 hover:text-accent-foreground"
+                className="rounded-none text-accent-foreground hover:bg-primary-foreground/20 hover:text-accent-foreground"
                 aria-label={`Add one more ${product.name} to cart`}
                 onClick={add}
               >
