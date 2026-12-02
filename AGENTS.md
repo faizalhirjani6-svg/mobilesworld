@@ -19,3 +19,4 @@
 - Decorative GLB scenes are dynamically imported after visibility detection; unmount offscreen/hidden scenes, cap mobile DPR, and respect reduced motion to avoid background GPU work.
 - Keep repair comparisons explicitly illustrative until matching real photos are supplied; never invent customer testimonials or imply illustrative models are specific inventory.
 - Use CSS pointer tilt for repeated shop cards rather than a WebGL context per card to keep the catalog lightweight.
+- Clean product-image fringes through alpha-only edge processing and serve derived media through asset pointers; preserve original sources so products are not regenerated.

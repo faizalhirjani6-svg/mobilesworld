@@ -71,8 +71,6 @@
   --product-background: oklch(0 0 0);
   --product-blue-light: color-mix(in oklab, var(--accent) 42%, transparent);
   --product-lime-light: color-mix(in oklab, var(--primary) 24%, transparent);
-  --product-blue-rim: color-mix(in oklab, var(--accent) 65%, transparent);
-  --product-lime-rim: color-mix(in oklab, var(--primary) 48%, transparent);
 }
 
 @layer base {
@@ -328,7 +326,6 @@
 }
 .product-shine {
   position: relative;
-  filter: drop-shadow(-1px 0 1px var(--product-blue-rim)) drop-shadow(1px 0 1px var(--product-lime-rim)) drop-shadow(-4px 1px 7px var(--product-blue-light)) drop-shadow(4px 2px 7px var(--product-lime-light));
   transition: transform 300ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
