@@ -1,6 +1,7 @@
 # Security and Netlify readiness
 
 ## Current requests
+- [x] Remove trapped white background in product handles, straps and earcups, plus remaining pale floor shadows across the shop.
 - [x] Remove pale cutout fringes and outline effects from the existing shop products.
 - [x] Match shop lighting to the homepage with dark blue/lime accents while preserving the original products and blue in-cart controls.
 - [ ] Add lightweight smartphone and audio 3D, an exploded repair view, interactive shop presentation, and a before/after slider.
