@@ -1,6 +1,7 @@
 # Security and Netlify readiness
 
 ## Current requests
+- [ ] Add COD cart checkout with saved orders, validated totals, customer details, and printable receipts.
 - [x] Remove trapped white background in product handles, straps and earcups, plus remaining pale floor shadows across the shop.
 - [x] Remove pale cutout fringes and outline effects from the existing shop products.
 - [x] Match shop lighting to the homepage with dark blue/lime accents while preserving the original products and blue in-cart controls.
